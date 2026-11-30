@@ -86,7 +86,7 @@ def pie():
  </div>
  <div class="legal"><span>© 2026 Paz en Su Presencia</span><span><a href="/aviso-legal.html">Aviso legal</a> · <a href="/privacidad.html">Privacidad</a> · <a href="/cookies.html">Cookies</a> · <a href="/uso-de-ia.html">Uso de IA</a></span></div>
 </div></footer>
-<div class="barra-movil"><a class="btn b-oro" href="/#novena">🎁 Novena gratis</a><a class="btn b-linea" href="/tienda.html">🛍️ Tienda</a></div>
+<div class="barra-movil"><a class="btn b-oro" href="/#form-novena" data-ir-novena>🎁 Novena gratis</a><a class="btn b-linea" href="/tienda.html">🛍️ Tienda</a></div>
 <script>
 (function(){{
  var b=document.querySelector('.menu-btn'),n=document.getElementById('nav');
@@ -95,22 +95,60 @@ def pie():
  n.querySelectorAll('a').forEach(function(a){{a.addEventListener('click',cerrar);}});
  document.querySelectorAll('.onda').forEach(function(e){{var n=+e.dataset.n||60,h=+e.dataset.h||30,s='';for(var i=0;i<n;i++){{var v=Math.abs(Math.sin(i*1.7)*Math.cos(i*.45));s+='<i style="height:'+Math.round(4+v*h)+'px"></i>';}}e.innerHTML=s;}});
  document.querySelectorAll('form.ml').forEach(function(f){{
+  var btn=f.querySelector('button'),txtBtn=btn.textContent,err=f.querySelector('.error-ml');
+  function verError(m,crudo){{
+   if(crudo!==undefined)console.warn('MailerLite:',crudo);
+   btn.disabled=false;btn.textContent=txtBtn;
+   if(err){{err.textContent=m;err.hidden=false;}}
+  }}
   f.addEventListener('submit',function(e){{
    e.preventDefault();
    if(f.querySelector('[name=web]').value)return;
+   if(err)err.hidden=true;
    var em=f.querySelector('[type=email]'),ck=f.querySelector('[type=checkbox]');
    if(!em.value||em.value.indexOf('@')<1){{em.focus();return;}}
    if(!ck.checked){{ck.focus();ck.parentNode.style.color='#9B2C45';return;}}
    var d=new FormData(f);d.delete('web');d.append('ml-submit','1');d.append('anticsrf','true');
-   var btn=f.querySelector('button');btn.disabled=true;btn.textContent='Enviando…';
+   btn.disabled=true;btn.textContent='Enviando…';
    function ok(){{f.parentNode.classList.add('enviado');}}
-   function mal(t){{btn.disabled=false;btn.textContent=t;em.focus();}}
+   function fallo(j){{
+    var campos=j&&j.errors&&j.errors.fields,crudo=JSON.stringify((j&&(j.errors||j))||null);
+    var malCorreo=!!(campos&&campos.email)||/email|correo/i.test(crudo||'');
+    verError(malCorreo?'Ese correo no parece válido':'No hemos podido apuntarte. Prueba otra vez en un minuto.',j);
+    if(malCorreo)em.focus();
+   }}
    fetch('{ML_URL}',{{method:'POST',body:d}})
    .then(function(r){{return r.json();}})
-   .then(function(j){{if(j&&j.success){{ok();}}else{{mal('Revisa tu correo e inténtalo de nuevo');}}}})
-   .catch(function(){{fetch('{ML_URL}',{{method:'POST',body:d,mode:'no-cors'}}).then(ok).catch(function(){{mal('Inténtalo de nuevo');}});}});
+   .then(function(j){{if(j&&j.success){{ok();}}else{{fallo(j);}}}})
+   .catch(function(e2){{console.warn('MailerLite (respuesta no legible):',e2);fetch('{ML_URL}',{{method:'POST',body:d,mode:'no-cors'}}).then(ok).catch(function(e3){{verError('No hemos podido apuntarte. Prueba otra vez en un minuto.',e3);}});}});
   }});
  }});
+ var tocado=false;
+ ['wheel','touchstart','keydown'].forEach(function(ev){{addEventListener(ev,function(){{tocado=true;}},{{passive:true,once:true}});}});
+ var ancla=location.hash?document.getElementById(location.hash.slice(1)):null;
+ if(ancla){{
+  if('scrollRestoration' in history)history.scrollRestoration='manual';
+  var irAncla=function(){{
+   if(tocado)return;
+   var y=ancla.getBoundingClientRect().top+window.scrollY-86;
+   try{{window.scrollTo({{top:y,behavior:'instant'}});}}catch(_){{window.scrollTo(0,y);}}
+  }};
+  irAncla();addEventListener('load',irAncla);setTimeout(irAncla,350);setTimeout(irAncla,900);
+ }}
+ var barra=document.querySelector('.barra-movil'),fnov=document.getElementById('form-novena');
+ var irNov=barra&&barra.querySelector('[data-ir-novena]');
+ if(irNov&&fnov){{
+  irNov.addEventListener('click',function(e){{
+   e.preventDefault();
+   fnov.scrollIntoView({{behavior:'smooth',block:'start'}});
+   if(history.replaceState)history.replaceState(null,'','#form-novena');
+   var n=document.getElementById('form-novena-n');
+   if(n)setTimeout(function(){{try{{n.focus({{preventScroll:true}});}}catch(_){{n.focus();}}}},500);
+  }});
+ }}
+ if(barra&&fnov&&'IntersectionObserver' in window){{
+  new IntersectionObserver(function(ents){{ents.forEach(function(en){{barra.classList.toggle('oculta',en.isIntersecting);}});}},{{threshold:.2}}).observe(fnov);
+ }}
 }})();
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{{"token": "a708560c8d5b40fc872ec908e790fb5d"}}'></script><!-- End Cloudflare Web Analytics -->'''
@@ -162,9 +200,10 @@ def formulario(id_, boton="Quiero recibir la novena gratis", titulo=""):
   <input type="text" name="web" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
   <label class="casilla"><input type="checkbox" required><span>Acepto recibir los correos de la novena y otros de Paz en Su Presencia. He leído la <a href="/privacidad.html">política de privacidad</a>.</span></label>
   <button class="btn b-osc b-ancho" type="submit">{boton}</button>
+  <p class="error-ml" role="alert" hidden></p>
   <p class="micro">Gratis · Sin spam · Te das de baja con un clic</p>
  </form>
- <div class="ok" role="status"><strong>¡Ya casi está!</strong> Te hemos enviado un correo para confirmar tu dirección. Ábrelo y pulsa «Confirmar»: así te llegará la novena cada mañana del 3 al 11 de diciembre. Si no lo ves, mira en «Promociones» o «Spam».</div>
+ <div class="ok" role="status"><strong>¡Ya casi está! 🌹</strong> Te hemos enviado un correo: pulsa el botón de confirmar (mira también en Promociones o Spam). El 3 de diciembre empieza la novena.</div>
 </div>'''
 
 # ---------------- Oración del día ----------------
@@ -257,14 +296,17 @@ INICIO = f'''<section class="hero">
 </section>
 
 <section class="sec cielo" id="novena"><div class="w nov">
- <div>
+ <div class="nov-cab">
   <span class="eyebrow">Adviento 2026 · Gratis</span>
   <h1 class="h2">Reza la Novena a la Virgen de Guadalupe en familia</h1>
+  <p class="sub-corto">Del 3 al 11 de diciembre, cada mañana en tu correo. Gratis.</p>
+ </div>
+ <div class="nov-form">{formulario("form-novena", titulo="Recíbela gratis en tu correo")}</div>
+ <div class="nov-resto">
   <p class="lead">Del 3 al 11 de diciembre, cada mañana en tu correo: la oración del día, una lectura breve y un villancico para escuchar juntos. El 12, una oración especial para el día de la Virgen.</p>
   <p class="micro" style="text-align:left">¿Te apuntas con la novena ya empezada? Recibirás los días que quedan y en el correo de bienvenida tienes la novena completa en PDF para ponerte al día.</p>
   <div class="ventajas"><div><b>✉</b>Un correo cada mañana del 3 al 11, y uno especial el 12</div><div><b>✦</b>Oración y lectura en 5 minutos</div><div><b>♪</b>Música para rezar juntos</div></div>
  </div>
- {formulario("form-novena", titulo="Recíbela gratis en tu correo")}
 </div></section>
 
 <section class="sec noche tech" id="tienda"><div class="w">
