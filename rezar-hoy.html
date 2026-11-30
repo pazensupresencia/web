@@ -133,10 +133,12 @@ Amén.</p>
  if(irNov&&fnov){
   irNov.addEventListener('click',function(e){
    e.preventDefault();
-   fnov.scrollIntoView({behavior:'smooth',block:'start'});
+   var y=fnov.getBoundingClientRect().top+window.scrollY-86;
+   try{window.scrollTo({top:y,behavior:'smooth'});}catch(_){window.scrollTo(0,y);}
+   setTimeout(function(){if(Math.abs(window.scrollY-y)>40){try{window.scrollTo({top:y,behavior:'instant'});}catch(_){window.scrollTo(0,y);}}},450);
    if(history.replaceState)history.replaceState(null,'','#form-novena');
    var n=document.getElementById('form-novena-n');
-   if(n)setTimeout(function(){try{n.focus({preventScroll:true});}catch(_){n.focus();}},500);
+   if(n)setTimeout(function(){try{n.focus({preventScroll:true});}catch(_){n.focus();}},600);
   });
  }
  if(barra&&fnov&&'IntersectionObserver' in window){
