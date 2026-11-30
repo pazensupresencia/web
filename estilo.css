@@ -234,3 +234,29 @@ p{margin:0 0 1em}
 .legal a{display:inline-block;padding:8px 0}
 /* Barra fija móvil por encima del distintivo de Netlify (plan gratuito) */
 @media (max-width:920px){.barra-movil{bottom:72px;left:10px;right:10px;border:1px solid #ffffff26;border-radius:999px;padding:8px}.pie{padding-bottom:170px}}
+
+/* --- Novena 30 nov: formulario primero en móvil, barra fija y error de MailerLite --- */
+.sub-corto{display:none}
+.nov-form{min-width:0}
+@media (min-width:860px){
+ .nov{grid-template-columns:1.1fr .9fr;align-items:start;column-gap:40px;row-gap:0}
+ .nov-cab{grid-column:1;grid-row:1}
+ .nov-resto{grid-column:1;grid-row:2;margin-top:18px}
+ .nov-form{grid-column:2;grid-row:1/span 2}
+}
+@media (max-width:859px){
+ .nov{gap:22px}
+ #novena.sec{padding-top:26px}
+ .nov-cab .eyebrow{margin-bottom:8px}
+ .nov-cab h1{font-size:clamp(1.55rem,6.2vw,2.05rem);line-height:1.16}
+ .sub-corto{display:block;font-size:1.02rem;color:var(--sec);margin-top:8px}
+ .nov-form .cristal{padding:20px}
+ .nov-form .cristal h3{display:none}
+ .nov-form .cristal input[type=text],.nov-form .cristal input[type=email]{min-height:50px;margin-bottom:10px}
+ .nov-form .cristal label{margin-bottom:4px}
+ .nov-resto .lead{font-size:1rem}
+}
+#novena,#form-novena,#form-novena-2{scroll-margin-top:86px}
+.error-ml{color:#9B2C45;font-weight:700;font-size:.95rem;margin:10px 0 0;text-align:center}
+.barra-movil{transition:transform .25s ease,opacity .25s ease}
+.barra-movil.oculta{transform:translateY(160%);opacity:0;pointer-events:none}
