@@ -123,6 +123,10 @@ def pie():
    .catch(function(e2){{console.warn('MailerLite (respuesta no legible):',e2);fetch('{ML_URL}',{{method:'POST',body:d,mode:'no-cors'}}).then(ok).catch(function(e3){{verError('No hemos podido apuntarte. Prueba otra vez en un minuto.',e3);}});}});
   }});
  }});
+ var tocado=false;
+ ['wheel','touchstart','keydown'].forEach(function(ev){{addEventListener(ev,function(){{tocado=true;}},{{passive:true,once:true}});}});
+ var ancla=location.hash?document.getElementById(location.hash.slice(1)):null;
+ if(ancla){{var irAncla=function(){{if(!tocado)ancla.scrollIntoView({{block:'start'}});}};irAncla();addEventListener('load',irAncla);setTimeout(irAncla,400);}}
  var barra=document.querySelector('.barra-movil'),fnov=document.getElementById('form-novena');
  var irNov=barra&&barra.querySelector('[data-ir-novena]');
  if(irNov&&fnov){{
