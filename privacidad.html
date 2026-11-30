@@ -106,7 +106,15 @@
  var tocado=false;
  ['wheel','touchstart','keydown'].forEach(function(ev){addEventListener(ev,function(){tocado=true;},{passive:true,once:true});});
  var ancla=location.hash?document.getElementById(location.hash.slice(1)):null;
- if(ancla){var irAncla=function(){if(!tocado)ancla.scrollIntoView({block:'start'});};irAncla();addEventListener('load',irAncla);setTimeout(irAncla,400);}
+ if(ancla){
+  if('scrollRestoration' in history)history.scrollRestoration='manual';
+  var irAncla=function(){
+   if(tocado)return;
+   var y=ancla.getBoundingClientRect().top+window.scrollY-86;
+   try{window.scrollTo({top:y,behavior:'instant'});}catch(_){window.scrollTo(0,y);}
+  };
+  irAncla();addEventListener('load',irAncla);setTimeout(irAncla,350);setTimeout(irAncla,900);
+ }
  var barra=document.querySelector('.barra-movil'),fnov=document.getElementById('form-novena');
  var irNov=barra&&barra.querySelector('[data-ir-novena]');
  if(irNov&&fnov){
