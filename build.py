@@ -10,9 +10,9 @@ ML_URL = "https://assets.mailerlite.com/jsonp/2819117/forms/205228704711837491/s
 CDN = "https://payhip.com/cdn-cgi/image/format=auto,width=600/https://pe56d.s3.amazonaws.com/"
 YT = "https://www.youtube.com/@PazEnSuPresenciaOficial"
 YT_SUB = YT + "?sub_confirmation=1"
-YT_JOIN = "https://www.youtube.com/channel/UC7rshDFrKsfQ3rR3VX9ui_A/join"
 SPOTIFY = "https://open.spotify.com/intl-es/artist/4fGFrnjkPyAhubtV4lOs6Q"
 TIENDA = "https://payhip.com/PazenSuPresencia"
+CANCION_URL = "https://payhip.com/b/GI1dH"
 REDES = json.load(open("redes.json"))
 STRIPE = {
     "3": "https://buy.stripe.com/4gMaEWfn03HR5ty7QLdjO01",
@@ -29,6 +29,8 @@ def red_svg(k):
 # ---------------- Productos ----------------
 # clave: (etiqueta, título, texto, precio, url, imagen, grupo)
 P = {
+ "cancion": ("Novedad", "Canción personalizada de Navidad", "Una canción con el nombre de tu familia y vuestros recuerdos. La recibes en 72 horas.", "desde 27", CANCION_URL, "/img/cancion-navidad.webp", "Navidad"),
+ "novena": ("Gratis", "Novena a la Virgen de Guadalupe", "Nueve días de oración en familia, del 3 al 11 de diciembre, en tu correo. PDF de 19 páginas.", "Gratis", "/#novena", "/img/novena-guadalupe.webp", "Navidad"),
  "cancionero": ("Nuevo", "Cancionero de Villancicos", "14 villancicos de siempre con su letra, ilustrados, para cantar juntos en Nochebuena.", "4,99", "https://payhip.com/b/fGOsv", "/img/cancionero.webp", "Navidad"),
  "adviento": ("", "Adviento en Familia 2026", "Para rezar en casa las cuatro semanas de Adviento, con la corona.", "4,99", "https://payhip.com/b/OIwTy", CDN+"o_1k84dap6qk18q5j1jmr1ci73f81a.png", "Navidad"),
  "posadas": ("", "Las Posadas en Familia", "Nueve noches para vivirlas en casa, del 16 al 24 de diciembre.", "4,99", "https://payhip.com/b/oTbJD", CDN+"o_1k87d9chf7ec1g8k1t1v182d24d1p.png", "Navidad"),
@@ -45,8 +47,10 @@ PACK_NAV = ("https://payhip.com/b/LHAio", CDN+"o_1k8ag4v861ah81k5e18qeku51k737.p
 def tarjeta(k):
     et, ti, tx, pr, url, img, _ = P[k]
     etq = f'<span class="etq">{et}</span>' if et else ""
-    return f'''<a class="prod" href="{url}" {EXT}>
- <div class="img">{etq}<span class="precio">US$ {pr}</span><img src="{img}" alt="{ti}" loading="lazy" width="600" height="600"></div>
+    precio = pr if pr == "Gratis" else f"US$ {pr}"
+    fuera = "" if url.startswith("/") else EXT
+    return f'''<a class="prod" href="{url}" {fuera}>
+ <div class="img">{etq}<span class="precio">{precio}</span><img src="{img}" alt="{ti}" loading="lazy" width="600" height="600"></div>
  <div class="cuerpo"><h3>{ti}</h3><p>{tx}</p><span class="comprar">Lo quiero →</span></div>
 </a>'''
 
@@ -82,7 +86,7 @@ def pie():
   <div><a class="logo" href="/"><img src="/img/logo-96.webp" alt="" width="46" height="46">Paz en Su Presencia</a>
    <p style="margin-top:14px">Música cristiana original, oración y recursos católicos para rezar en familia. Hecho en España para todo el mundo hispano.</p></div>
   <div><h3>Explora</h3><ul><li><a href="/#novena">Novena gratis</a></li><li><a href="/tienda.html">Tienda</a></li><li><a href="/rezar-hoy.html">La oración de hoy</a></li><li><a href="/#musica">Música</a></li><li><a href="/#circulo">Círculo de Paz</a></li><li><a href="/sobre-nosotros.html">Nosotros</a></li></ul></div>
-  <div><h3>Síguenos</h3><ul><li><a href="{YT_SUB}" {EXT}>YouTube</a></li><li><a href="{SPOTIFY}" {EXT}>Spotify</a></li><li><a href="{REDES['ig'][0]}" {EXT}>Instagram</a></li><li><a href="{REDES['fb'][0]}" {EXT}>Facebook</a></li><li><a href="{REDES['tt'][0]}" {EXT}>TikTok</a></li><li><a href="{REDES['pi'][0]}" {EXT}>Pinterest</a></li><li><a href="mailto:hola@pazensupresencia.com">hola@pazensupresencia.com</a></li></ul></div>
+  <div><h3>Síguenos</h3><ul><li><a href="{REDES['ig'][0]}" {EXT}>Instagram</a></li><li><a href="{REDES['fb'][0]}" {EXT}>Facebook</a></li><li><a href="{REDES['tt'][0]}" {EXT}>TikTok</a></li><li><a href="{REDES['th'][0]}" {EXT}>Threads</a></li><li><a href="{REDES['pi'][0]}" {EXT}>Pinterest</a></li><li><a href="{YT_SUB}" {EXT}>YouTube</a></li><li><a href="{SPOTIFY}" {EXT}>Spotify</a></li><li><a href="mailto:hola@pazensupresencia.com">hola@pazensupresencia.com</a></li></ul></div>
  </div>
  <div class="legal"><span>© 2026 Paz en Su Presencia</span><span><a href="/aviso-legal.html">Aviso legal</a> · <a href="/privacidad.html">Privacidad</a> · <a href="/cookies.html">Cookies</a> · <a href="/uso-de-ia.html">Uso de IA</a></span></div>
 </div></footer>
@@ -267,19 +271,35 @@ CIRCULO = f'''<section class="sec cielo" id="circulo"><div class="w circulo">
    <a class="nivel" href="{STRIPE['10']}" {EXT}>US$ 10/mes<small>Sostén</small></a>
    <a class="nivel" href="{STRIPE['una']}" {EXT}>Una vez<small>Lo que quieras</small></a>
   </div>
-  <p>🎁 Cada mes, los miembros del Círculo reciben por correo un imprimible de regalo. También puedes <a href="{YT_JOIN}" {EXT}><strong>hacerte miembro en YouTube</strong></a>.</p>
+  <p>🎁 Cada mes, los miembros del Círculo reciben por correo un imprimible de regalo.</p>
   <p class="garantia">Apoyo voluntario a un proyecto creativo: no es un donativo deducible ni está ligado a ninguna oración o intención; rezamos por todos por igual. Pago seguro con Stripe. Cambia o cancela cuando quieras en el <a href="{STRIPE['portal']}" {EXT}>portal de gestión</a>.</p>
  </div>
 </div></section>'''
 
-REDES_DESC = [("yt", "YouTube", "Vídeos y oraciones"), ("sp", "Spotify", "Nuestra música"), ("ig", "Instagram", "Fe cada día"),
-              ("fb", "Facebook", "Comunidad"), ("tt", "TikTok", "Momentos de paz"), ("pi", "Pinterest", "Ideas e imprimibles")]
+REDES_DESC = [("ig", "Instagram", "Fe cada día"), ("fb", "Facebook", "Comunidad"), ("tt", "TikTok", "Momentos de paz"),
+              ("th", "Threads", "Conversamos"), ("pi", "Pinterest", "Ideas e imprimibles"),
+              ("yt", "YouTube", "Vídeos y oraciones"), ("sp", "Spotify", "Nuestra música")]
 REDES_SEC = f'''<section class="sec noche"><div class="w">
  <div class="centro" style="margin-bottom:34px"><span class="eyebrow">Caminemos juntos</span><h2>Síguenos cada día</h2><p class="lead">Música, oración y paz en tus redes favoritas.</p></div>
  <div class="redes">{"".join(f'<a class="red r-{k}" href="{YT_SUB if k=="yt" else (SPOTIFY if k=="sp" else REDES[k][0])}" {EXT}>{red_svg(k)}<b>{n}</b><small>{d}</small></a>' for k,n,d in REDES_DESC)}</div>
 </div></section>'''
 
-ORG_LD = '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@type": "Organization", "name": "Paz en Su Presencia", "url": DOM, "logo": DOM + "/img/logo.png", "email": "hola@pazensupresencia.com", "sameAs": [YT, SPOTIFY, REDES["ig"][0], REDES["fb"][0], REDES["tt"][0], REDES["pi"][0]]}, ensure_ascii=False) + "</script>"
+CANCION_SEC = f'''<section class="sec cielo" id="cancion"><div class="w">
+ <div class="pack regalo">
+  <a href="{CANCION_URL}" {EXT}><img src="/img/cancion-navidad.webp" alt="Una canción de Navidad con el nombre de tu familia" loading="lazy" width="600" height="600"></a>
+  <div>
+   <span class="ahorro">Novedad · Navidad 2026</span>
+   <h2 style="font-size:clamp(1.55rem,3.4vw,2.25rem)">¿Y si este año le regalas una canción con su nombre?</h2>
+   <p>Creamos una canción de Navidad para tu familia, con su nombre y vuestros recuerdos: para la abuela, mamá, papá o los hijos. Tú nos cuentas vuestra historia, nosotros la convertimos en canción y la recibes en 72 horas (urgente: 24 h).</p>
+   <ol class="pasos"><li>Nos cuentas tu historia</li><li>Creamos tu canción</li><li>La recibes en 72 horas</li></ol>
+   <p class="precio-cancion">desde US$ 27 · Pedidos hasta el 20 de diciembre (urgentes hasta el 22)</p>
+   <div class="botones"><a class="btn b-oro" href="{CANCION_URL}" {EXT}>Quiero regalar una canción</a></div>
+   <p class="nota-ia">Creada con ayuda de inteligencia artificial y revisada por nuestro equipo.</p>
+  </div>
+ </div>
+</div></section>'''
+
+ORG_LD = '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@type": "Organization", "name": "Paz en Su Presencia", "url": DOM, "logo": DOM + "/img/logo.png", "email": "hola@pazensupresencia.com", "sameAs": [REDES["ig"][0], REDES["fb"][0], REDES["tt"][0], REDES["th"][0], REDES["pi"][0], YT, SPOTIFY]}, ensure_ascii=False) + "</script>"
 
 # ---------------- PORTADA ----------------
 INICIO = f'''<section class="hero">
@@ -311,6 +331,8 @@ INICIO = f'''<section class="hero">
  </div>
 </div></section>
 
+{CANCION_SEC}
+
 <section class="sec noche tech" id="tienda"><div class="w">
  <div class="cab-sec"><div><span class="eyebrow">Recursos para imprimir</span><h2>Vive la Navidad en casa</h2>
   <p class="lead">PDF ilustrados para descargar al momento e imprimir las veces que quieras.</p></div>
@@ -338,7 +360,7 @@ pagina("index.html", "Paz en Su Presencia · Música cristiana, oración y recur
        INICIO, extra=ORG_LD)
 
 # ---------------- TIENDA ----------------
-grupos = [("Navidad y Adviento", ["cancionero", "adviento", "posadas", "reyes"]),
+grupos = [("Navidad y Adviento", ["cancion", "novena", "cancionero", "adviento", "posadas", "reyes"]),
           ("Para rezar todo el año", ["rosario", "calendario"]),
           ("Para colorear en familia", ["packcol", "navidad", "arca", "mandalas"])]
 AMAZON = f'''<div class="pack" style="margin-top:56px;background:linear-gradient(135deg,#1B2D57,#13234A);border-color:#ffffff26">
@@ -386,5 +408,5 @@ paginas = ["", "tienda.html", "rezar-hoy.html", "sobre-nosotros.html", "aviso-le
 open("sitemap.xml", "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
     "".join(f"  <url><loc>{DOM}/{p}</loc><lastmod>2026-11-27</lastmod></url>\n" for p in paginas) + "</urlset>\n")
 open("robots.txt", "w").write(f"User-agent: *\nAllow: /\nDisallow: /regalo-familia-g7k2/\n\nSitemap: {DOM}/sitemap.xml\n")
-open("_redirects", "w").write("/novena  /#novena  302\n/colabora  /#circulo  302\n/circulo-de-paz  /#circulo  302\n/musica  /#musica  302\n/tienda  /tienda.html  301\n")
+open("_redirects", "w").write("/novena  /#novena  302\n/colabora  /#circulo  302\n/circulo-de-paz  /#circulo  302\n/musica  /#musica  302\n/tienda  /tienda.html  301\n/cancion  " + CANCION_URL + "  301\n")
 print("OK")
