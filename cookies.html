@@ -113,8 +113,15 @@
    if(n)setTimeout(function(){try{n.focus({preventScroll:true});}catch(_){n.focus();}},600);
   });
  }
- if(barra&&fnov&&'IntersectionObserver' in window){
-  new IntersectionObserver(function(ents){ents.forEach(function(en){barra.classList.toggle('oculta',en.isIntersecting);});},{threshold:.2}).observe(fnov);
+ if(barra&&'IntersectionObserver' in window){
+  var tapan=[fnov,document.querySelector('.regalo')].filter(Boolean);
+  if(tapan.length){
+   var obs=new IntersectionObserver(function(ents){
+    ents.forEach(function(en){en.target.__dentro=en.isIntersecting;});
+    barra.classList.toggle('oculta',tapan.some(function(el){return el.__dentro;}));
+   },{threshold:.2});
+   tapan.forEach(function(el){obs.observe(el);});
+  }
  }
 })();
 </script>
