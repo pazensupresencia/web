@@ -30,7 +30,7 @@ def red_svg(k):
 # clave: (etiqueta, título, texto, precio, url, imagen, grupo)
 P = {
  "cancion": ("Novedad", "Canción personalizada de Navidad", "Una canción con el nombre de tu familia y vuestros recuerdos. La recibes en 72 horas.", "desde 27", CANCION_URL, "/img/cancion-navidad.webp", "Navidad"),
- "novena": ("Gratis", "Novena a la Virgen de Guadalupe", "Nueve días de oración en familia, del 3 al 11 de diciembre, en tu correo. PDF de 19 páginas.", "Gratis", "/#novena", "/img/novena-guadalupe.webp", "Navidad"),
+ "novena": ("", "Novena a la Virgen de Guadalupe", "Nueve días de oración en familia, del 3 al 11 de diciembre, en tu correo. PDF de 19 páginas.", "Gratis", "/#novena", "/img/novena-guadalupe.webp", "Navidad"),
  "cancionero": ("Nuevo", "Cancionero de Villancicos", "14 villancicos de siempre con su letra, ilustrados, para cantar juntos en Nochebuena.", "4,99", "https://payhip.com/b/fGOsv", "/img/cancionero.webp", "Navidad"),
  "adviento": ("", "Adviento en Familia 2026", "Para rezar en casa las cuatro semanas de Adviento, con la corona.", "4,99", "https://payhip.com/b/OIwTy", CDN+"o_1k84dap6qk18q5j1jmr1ci73f81a.png", "Navidad"),
  "posadas": ("", "Las Posadas en Familia", "Nueve noches para vivirlas en casa, del 16 al 24 de diciembre.", "4,99", "https://payhip.com/b/oTbJD", CDN+"o_1k87d9chf7ec1g8k1t1v182d24d1p.png", "Navidad"),
@@ -47,7 +47,7 @@ PACK_NAV = ("https://payhip.com/b/LHAio", CDN+"o_1k8ag4v861ah81k5e18qeku51k737.p
 def tarjeta(k):
     et, ti, tx, pr, url, img, _ = P[k]
     etq = f'<span class="etq">{et}</span>' if et else ""
-    precio = pr if pr == "Gratis" else f"US$ {pr}"
+    precio = pr if pr == "Gratis" else (f"desde US$ {pr[6:]}" if pr.startswith("desde ") else f"US$ {pr}")
     fuera = "" if url.startswith("/") else EXT
     return f'''<a class="prod" href="{url}" {fuera}>
  <div class="img">{etq}<span class="precio">{precio}</span><img src="{img}" alt="{ti}" loading="lazy" width="600" height="600"></div>
