@@ -13,6 +13,12 @@ YT_SUB = YT + "?sub_confirmation=1"
 SPOTIFY = "https://open.spotify.com/intl-es/artist/4fGFrnjkPyAhubtV4lOs6Q"
 TIENDA = "https://payhip.com/PazenSuPresencia"
 CANCION_URL = "https://payhip.com/b/GI1dH"
+AGUI_URL = "https://payhip.com/b/RtPIK"
+VILLA_URL = "https://payhip.com/b/PDpwm"
+ALBUM_URL = "https://payhip.com/b/gpvPw"
+TONOS_URL = "https://payhip.com/b/GC106"
+AMAZON_AUTOR = "https://www.amazon.com/author/pazensupresencia"
+ETSY = "https://www.etsy.com/shop/PazEnSuPresencia"
 REDES = json.load(open("redes.json"))
 STRIPE = {
     "3": "https://buy.stripe.com/4gMaEWfn03HR5ty7QLdjO01",
@@ -29,9 +35,16 @@ def red_svg(k):
 # ---------------- Productos ----------------
 # clave: (etiqueta, título, texto, precio, url, imagen, grupo)
 P = {
- "cancion": ("Novedad", "Canción personalizada de Navidad", "Una canción con el nombre de tu familia y vuestros recuerdos. La recibes en 72 horas.", "desde 27", CANCION_URL, "/img/cancion-navidad.webp", "Navidad"),
+ "aguinaldos": ("Nuevo", "Novena de Aguinaldos 2026", "Para rezar en familia del 16 al 24 de diciembre: oraciones, gozos y villancicos. PDF imprimible.", "3,99", AGUI_URL, "/img/aguinaldos.webp", "Navidad"),
+ "villancico": ("Nuevo", "«La Virgen va de camino» · pack de descarga", "El villancico flamenco que se ha hecho viral: MP3, karaoke, letra para imprimir y fondo para el móvil.", "2,99", VILLA_URL, "/img/villancico-virgen-camino.webp", "Música"),
+ "album": ("Nuevo", "Villancicos Flamencos 2026 · álbum MP3 + cancionero", "12 villancicos flamencos en MP3 y el cancionero con las letras. US$ 4,99 hasta el 12 de diciembre; después, 7,99.", "4,99", ALBUM_URL, CDN+"o_1k9begvdj6hqt2s1el19s51tpm1j.jpg", "Música"),
+ "tonos": ("Nuevo", "Tonos de Navidad flamencos", "12 tonos de villancico para tu móvil, Android y iPhone.", "2,99", TONOS_URL, "/img/tonos-navidad.webp", "Música"),
+ "lamguad": ("Nuevo", "Láminas Virgen de Guadalupe", "7 láminas para imprimir y enmarcar, en A4 y carta.", "4,99", "https://payhip.com/b/tCrS3", CDN+"o_1k8r3mjljr8hc82ql2431iqe1a.jpg", "Láminas"),
+ "lamnac": ("Nuevo", "Láminas del Nacimiento (6)", "6 ilustraciones del Nacimiento de Jesús para imprimir y enmarcar.", "4,99", "https://payhip.com/b/Mnsta", CDN+"o_1k9b6bhodjil1brp3f63851ml81g.jpg", "Láminas"),
+ "packnav": ("Pack", "Pack Navidad en Familia 2026", "Adviento + Posadas + Calendario Litúrgico 2027 en un solo pack. Ahorras US$ 5,98.", "9,99", "https://payhip.com/b/LHAio", CDN+"o_1k8ag4v861ah81k5e18qeku51k737.png", "Packs"),
+ "cancion": ("", "Canción personalizada de Navidad", "Una canción con el nombre de tu familia y vuestros recuerdos. La recibes en 72 horas.", "desde 27", CANCION_URL, "/img/cancion-navidad.webp", "Navidad"),
  "novena": ("", "Novena a la Virgen de Guadalupe", "Nueve días de oración en familia, del 3 al 11 de diciembre, en tu correo. PDF de 19 páginas.", "Gratis", "/#novena", "/img/novena-guadalupe.webp", "Navidad"),
- "cancionero": ("Nuevo", "Cancionero de Villancicos", "14 villancicos de siempre con su letra, ilustrados, para cantar juntos en Nochebuena.", "4,99", "https://payhip.com/b/fGOsv", "/img/cancionero.webp", "Navidad"),
+ "cancionero": ("", "Cancionero de Villancicos", "14 villancicos de siempre con su letra, ilustrados, para cantar juntos en Nochebuena.", "4,99", "https://payhip.com/b/fGOsv", "/img/cancionero.webp", "Navidad"),
  "adviento": ("", "Adviento en Familia 2026", "Para rezar en casa las cuatro semanas de Adviento, con la corona.", "4,99", "https://payhip.com/b/OIwTy", CDN+"o_1k84dap6qk18q5j1jmr1ci73f81a.png", "Navidad"),
  "posadas": ("", "Las Posadas en Familia", "Nueve noches para vivirlas en casa, del 16 al 24 de diciembre.", "4,99", "https://payhip.com/b/oTbJD", CDN+"o_1k87d9chf7ec1g8k1t1v182d24d1p.png", "Navidad"),
  "reyes": ("", "Kit del Día de Reyes", "Bendición de la casa, carta a los Reyes y coronas para recortar.", "3,99", "https://payhip.com/b/1739n", CDN+"o_1k8bijrvir54kalk7ut6212f21k.png", "Navidad"),
@@ -68,12 +81,12 @@ PACK = f'''<div class="pack">
 CONFIANZA = '<div class="confianza"><span>Descarga inmediata en PDF</span><span>Imprime las veces que quieras</span><span>Pago seguro con tarjeta, Apple Pay o Google Pay</span><span>A4 y carta (EE. UU.)</span></div>'
 
 # ---------------- Piezas comunes ----------------
-MENU = [("/rezar-hoy.html", "Rezar hoy"), ("/#novena", "Novena gratis"), ("/tienda.html", "Tienda"),
+MENU = [("/rezar-hoy.html", "Rezar hoy"), ("/#aguinaldos", "Aguinaldos"), ("/tienda.html", "Tienda"),
         ("/#musica", "Música"), ("/sobre-nosotros.html", "Nosotros")]
 
 def cabecera():
     items = "".join(f'<li><a href="{u}">{t}</a></li>' for u, t in MENU)
-    return f'''<div class="aviso">🕯️ La Novena a la Virgen de Guadalupe empieza el jueves 3 de diciembre · <a href="/#novena">Recíbela gratis →</a></div>
+    return f'''<div class="aviso">🌟 Novena de Aguinaldos 2026 · Para rezar en familia del 16 al 24 de diciembre · <a href="{AGUI_URL}" {EXT}>Descargar la novena (3,99 $) →</a></div>
 <header class="cab"><div class="w">
  <a class="logo" href="/"><img src="/img/logo-96.webp" alt="" width="46" height="46">Paz en Su Presencia</a>
  <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menú</button>
@@ -86,11 +99,11 @@ def pie():
   <div><a class="logo" href="/"><img src="/img/logo-96.webp" alt="" width="46" height="46">Paz en Su Presencia</a>
    <p style="margin-top:14px">Música cristiana original, oración y recursos católicos para rezar en familia. Hecho en España para todo el mundo hispano.</p></div>
   <div><h3>Explora</h3><ul><li><a href="/#novena">Novena gratis</a></li><li><a href="/tienda.html">Tienda</a></li><li><a href="/rezar-hoy.html">La oración de hoy</a></li><li><a href="/#musica">Música</a></li><li><a href="/#circulo">Círculo de Paz</a></li><li><a href="/sobre-nosotros.html">Nosotros</a></li></ul></div>
-  <div><h3>Síguenos</h3><ul><li><a href="{REDES['ig'][0]}" {EXT}>Instagram</a></li><li><a href="{REDES['fb'][0]}" {EXT}>Facebook</a></li><li><a href="{REDES['tt'][0]}" {EXT}>TikTok</a></li><li><a href="{REDES['th'][0]}" {EXT}>Threads</a></li><li><a href="{REDES['pi'][0]}" {EXT}>Pinterest</a></li><li><a href="{YT_SUB}" {EXT}>YouTube</a></li><li><a href="{SPOTIFY}" {EXT}>Spotify</a></li><li><a href="mailto:hola@pazensupresencia.com">hola@pazensupresencia.com</a></li></ul></div>
+  <div><h3>Síguenos</h3><ul><li><a href="{REDES['ig'][0]}" {EXT}>Instagram</a></li><li><a href="{REDES['fb'][0]}" {EXT}>Facebook</a></li><li><a href="{REDES['tt'][0]}" {EXT}>TikTok</a></li><li><a href="{REDES['th'][0]}" {EXT}>Threads</a></li><li><a href="{REDES['pi'][0]}" {EXT}>Pinterest</a></li><li><a href="{REDES['x'][0]}" {EXT}>X</a></li><li><a href="{REDES['bs'][0]}" {EXT}>Bluesky</a></li><li><a href="{YT_SUB}" {EXT}>YouTube</a></li><li><a href="{SPOTIFY}" {EXT}>Spotify</a></li><li><a href="mailto:hola@pazensupresencia.com">hola@pazensupresencia.com</a></li></ul></div>
  </div>
  <div class="legal"><span>© 2026 Paz en Su Presencia</span><span><a href="/aviso-legal.html">Aviso legal</a> · <a href="/privacidad.html">Privacidad</a> · <a href="/cookies.html">Cookies</a> · <a href="/uso-de-ia.html">Uso de IA</a></span></div>
 </div></footer>
-<div class="barra-movil"><a class="btn b-oro" href="/#form-novena" data-ir-novena>🎁 Novena gratis</a><a class="btn b-linea" href="/tienda.html">🛍️ Tienda</a></div>
+<div class="barra-movil"><a class="btn b-oro" href="/#aguinaldos">🌟 Aguinaldos</a><a class="btn b-linea" href="/tienda.html">🛍️ Tienda</a></div>
 <script>
 (function(){{
  var b=document.querySelector('.menu-btn'),n=document.getElementById('nav');
@@ -181,7 +194,7 @@ def pagina(nombre, titulo, descripcion, cuerpo, ruta=None, extra=""):
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/outfit-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/outfit-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/estilo.css">
+<link rel="stylesheet" href="/estilo.css?v=8">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_ES">
 <meta property="og:site_name" content="Paz en Su Presencia">
@@ -202,7 +215,7 @@ def pagina(nombre, titulo, descripcion, cuerpo, ruta=None, extra=""):
 </html>
 ''')
 
-def formulario(id_, boton="Quiero recibir la novena gratis", titulo=""):
+def formulario(id_, boton="Quiero recibirla gratis", titulo=""):
     t = f"<h3>{titulo}</h3>" if titulo else ""
     return f'''<div class="cristal" id="{id_}">{t}
  <form class="ml" novalidate>
@@ -216,7 +229,7 @@ def formulario(id_, boton="Quiero recibir la novena gratis", titulo=""):
   <p class="error-ml" role="alert" hidden></p>
   <p class="micro">Gratis · Sin spam · Te das de baja con un clic</p>
  </form>
- <div class="ok" role="status"><strong>¡Ya casi está! 🌹</strong> Te hemos enviado un correo: pulsa el botón de confirmar (mira también en Promociones o Spam). El 3 de diciembre empieza la novena.</div>
+ <div class="ok" role="status"><strong>¡Listo! Mañana recibes el primer correo en tu bandeja de entrada 💌</strong></div>
 </div>'''
 
 # ---------------- Oración del día ----------------
@@ -252,6 +265,8 @@ MUSICA = f'''<section class="sec noche tech" id="musica"><div class="w">
  <div class="cab-sec"><div><span class="eyebrow">Nuestra música</span><h2>Suena en Spotify y YouTube</h2>
   <p class="lead">Canciones originales para alabar, rezar y descansar en Dios, en todos los estilos.</p></div>
   <div class="botones"><a class="btn b-oro" href="{SPOTIFY}" {EXT}>Seguir en Spotify</a><a class="btn b-linea" href="{YT_SUB}" {EXT}>Suscribirse en YouTube</a></div></div>
+ <div class="descargas"><span class="eyebrow">Descárgalos · no están en Spotify</span>
+  <div class="botones"><a class="btn b-oro" href="{VILLA_URL}" {EXT}>⬇ «La Virgen va de camino» (2,99 $)</a><a class="btn b-linea" href="{ALBUM_URL}" {EXT}>⬇ Álbum: 12 villancicos (4,99 $)</a><a class="btn b-linea" href="{TONOS_URL}" {EXT}>🔔 Tonos para el móvil (2,99 $)</a></div></div>
  <div class="musica">
   <a class="reproductor" href="{SPOTIFY}" {EXT}>
    <div class="portada-rep"><img src="/img/logo-320.webp" alt="" width="320" height="320" loading="lazy"></div>
@@ -284,7 +299,7 @@ CIRCULO = f'''<section class="sec cielo" id="circulo"><div class="w circulo">
 </div></section>'''
 
 REDES_DESC = [("ig", "Instagram", "Fe cada día"), ("fb", "Facebook", "Comunidad"), ("tt", "TikTok", "Momentos de paz"),
-              ("th", "Threads", "Conversamos"), ("pi", "Pinterest", "Ideas e imprimibles"),
+              ("th", "Threads", "Conversamos"), ("pi", "Pinterest", "Ideas e imprimibles"), ("x", "X", "Al momento"), ("bs", "Bluesky", "Paz cada día"),
               ("yt", "YouTube", "Vídeos y oraciones"), ("sp", "Spotify", "Nuestra música")]
 REDES_SEC = f'''<section class="sec noche"><div class="w">
  <div class="centro" style="margin-bottom:34px"><span class="eyebrow">Caminemos juntos</span><h2>Síguenos cada día</h2><p class="lead">Música, oración y paz en tus redes favoritas.</p></div>
@@ -299,14 +314,43 @@ CANCION_SEC = f'''<section class="sec cielo" id="cancion"><div class="w">
    <h2 style="font-size:clamp(1.55rem,3.4vw,2.25rem)">¿Y si este año le regalas una canción con su nombre?</h2>
    <p>Creamos una canción de Navidad para tu familia, con su nombre y vuestros recuerdos: para la abuela, mamá, papá o los hijos. Tú nos cuentas vuestra historia, nosotros la convertimos en canción y la recibes en 72 horas (urgente: 24 h).</p>
    <ol class="pasos"><li>Nos cuentas tu historia</li><li>Creamos tu canción</li><li>La recibes en 72 horas</li></ol>
-   <p class="precio-cancion">desde US$ 27 · Pedidos hasta el 20 de diciembre (urgentes hasta el 22)</p>
+   <p class="precio-cancion"><strong>desde US$ 27</strong> · Pedidos hasta el 20 de diciembre (urgentes hasta el 22)</p>
    <div class="botones"><a class="btn b-oro" href="{CANCION_URL}" {EXT}>Quiero regalar una canción</a></div>
    <p class="nota-ia">Creada con ayuda de inteligencia artificial y revisada por nuestro equipo.</p>
   </div>
  </div>
 </div></section>'''
 
-ORG_LD = '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@type": "Organization", "name": "Paz en Su Presencia", "url": DOM, "logo": DOM + "/img/logo.png", "email": "hola@pazensupresencia.com", "sameAs": [REDES["ig"][0], REDES["fb"][0], REDES["tt"][0], REDES["th"][0], REDES["pi"][0], YT, SPOTIFY]}, ensure_ascii=False) + "</script>"
+AGUI_SEC = f'''<section class="sec cielo" id="aguinaldos"><div class="w">
+ <div class="pack destacado">
+  <a href="{AGUI_URL}" {EXT}><img src="/img/aguinaldos.webp" alt="Novena de Aguinaldos 2026 para rezar en familia" width="600" height="600" fetchpriority="high"></a>
+  <div>
+   <span class="ahorro">Nuevo · Navidad 2026</span>
+   <h1 class="h2">🌟 Novena de Aguinaldos 2026</h1>
+   <p class="sub-dest">Para rezar en familia del 16 al 24 de diciembre</p>
+   <p>Las oraciones de cada día, los gozos y los villancicos para cantar juntos alrededor del pesebre. PDF ilustrado para descargar al momento e imprimir en casa.</p>
+   <div class="botones"><a class="btn b-oro" href="{AGUI_URL}" {EXT}>Descargar la novena (3,99 $)</a></div>
+  </div>
+ </div>
+</div></section>'''
+
+VILLA_SEC = f'''<section class="sec noche" id="villancico"><div class="w">
+ <div class="pack destacado">
+  <a href="{VILLA_URL}" {EXT}><img src="/img/villancico-virgen-camino.webp" alt="Portada del villancico La Virgen va de camino" loading="lazy" width="600" height="600"></a>
+  <div>
+   <span class="ahorro">Villancico flamenco</span>
+   <h2>🎶 El villancico que se ha hecho viral: La Virgen va de camino</h2>
+   <p>Escucha 30 segundos:</p>
+   <audio class="muestra" controls preload="none" src="/audio/la-virgen-va-de-camino-muestra.mp3">Tu navegador no puede reproducir el audio.</audio>
+   <div class="botones"><a class="btn b-oro" href="{VILLA_URL}" {EXT}>Descargar la canción (2,99 $)</a><a class="btn b-linea" href="{ALBUM_URL}" {EXT}>Álbum completo: 12 villancicos (4,99 $ hasta el 12 de diciembre)</a><a class="btn b-linea" href="{TONOS_URL}" {EXT}>Póntela de tono en el móvil</a></div>
+   <p class="nota-peq">No está en Spotify: solo aquí.</p>
+  </div>
+ </div>
+</div></section>'''
+
+ORG_LD = '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@type": "Organization", "name": "Paz en Su Presencia", "url": DOM, "logo": DOM + "/img/logo.png", "email": "hola@pazensupresencia.com", "sameAs": [REDES["ig"][0], REDES["fb"][0], REDES["tt"][0], REDES["th"][0], REDES["pi"][0], REDES["x"][0], REDES["bs"][0], YT, SPOTIFY]}, ensure_ascii=False) + "</script>"
+
+ORDEN_TIENDA = ["aguinaldos", "villancico", "album", "tonos", "lamguad", "lamnac", "packnav", "posadas", "reyes", "cancionero", "calendario", "packcol", "cancion", "adviento", "rosario", "navidad", "arca", "mandalas"]
 
 # ---------------- PORTADA ----------------
 INICIO = f'''<section class="hero">
@@ -318,33 +362,23 @@ INICIO = f'''<section class="hero">
   <div class="sub">Fortalece tu fe a través de la música</div>
   <p>Música cristiana original, oraciones para cada día y recursos católicos para rezar en casa.</p>
   <div class="chips">{"".join(f'<a href="{YT}/search?query={q.replace(" ","+")}" {EXT}>{n}</a>' for n,q in [("Rancheras","ranchera"),("Flamenco","flamenco"),("Tango","tango"),("Jazz","jazz"),("Rumba","rumba"),("Villancicos","villancicos")])}</div>
-  <div class="botones"><a class="btn b-oro" href="#novena">🎁 Novena gratis</a><a class="btn b-linea" href="/tienda.html">🛍️ Ver la tienda</a></div>
+  <div class="botones"><a class="btn b-oro" href="#aguinaldos">🌟 Novena de Aguinaldos</a><a class="btn b-linea" href="/tienda.html">🛍️ Ver la tienda</a></div>
   <p class="mini-cta">o <a href="{SPOTIFY}" {EXT}>▶ escucha nuestra música</a></p>
   <div class="onda" data-n="64" data-h="30" aria-hidden="true"></div>
  </div></div>
 </section>
 
-<section class="sec cielo" id="novena"><div class="w nov">
- <div class="nov-cab">
-  <span class="eyebrow">Adviento 2026 · Gratis</span>
-  <h1 class="h2">Reza la Novena a la Virgen de Guadalupe en familia</h1>
-  <p class="sub-corto">Del 3 al 11 de diciembre, cada mañana en tu correo. Gratis.</p>
- </div>
- <div class="nov-form">{formulario("form-novena", titulo="Recíbela gratis en tu correo")}</div>
- <div class="nov-resto">
-  <p class="lead">Del 3 al 11 de diciembre, cada mañana en tu correo: la oración del día, una lectura breve y un villancico para escuchar juntos. El 12, una oración especial para el día de la Virgen.</p>
-  <p class="micro" style="text-align:left">¿Te apuntas con la novena ya empezada? Recibirás los días que quedan y en el correo de bienvenida tienes la novena completa en PDF para ponerte al día.</p>
-  <div class="ventajas"><div><b>✉</b>Un correo cada mañana del 3 al 11, y uno especial el 12</div><div><b>✦</b>Oración y lectura en 5 minutos</div><div><b>♪</b>Música para rezar juntos</div></div>
- </div>
-</div></section>
+{AGUI_SEC}
+
+{VILLA_SEC}
 
 {CANCION_SEC}
 
 <section class="sec noche tech" id="tienda"><div class="w">
  <div class="cab-sec"><div><span class="eyebrow">Recursos para imprimir</span><h2>Vive la Navidad en casa</h2>
   <p class="lead">PDF ilustrados para descargar al momento e imprimir las veces que quieras.</p></div>
-  <a class="btn b-linea" href="/tienda.html">Ver los 11 recursos →</a></div>
- <div class="prods">{"".join(tarjeta(k) for k in ["cancionero","adviento","posadas","reyes","rosario","calendario"])}</div>
+  <a class="btn b-linea" href="/tienda.html">Ver los {len(ORDEN_TIENDA)} recursos →</a></div>
+ <div class="prods">{"".join(tarjeta(k) for k in ["aguinaldos","villancico","album","tonos","lamguad","lamnac"])}</div>
  {PACK}
  {CONFIANZA}
 </div></section>
@@ -357,19 +391,20 @@ INICIO = f'''<section class="hero">
 
 {REDES_SEC}
 
-<section class="sec cielo"><div class="w estrecho">
- <div class="centro" style="margin-bottom:26px"><span class="eyebrow">Novena gratis</span><h2>¿Rezamos juntos estos nueve días?</h2></div>
- {formulario("form-novena-2", "Sí, quiero rezar la novena")}
+<section class="sec cielo" id="novena"><div class="w estrecho">
+ <div class="centro" style="margin-bottom:26px"><span class="eyebrow">Gratis · En tu correo</span><h2>Recibe gratis la Novena a la Virgen de Guadalupe en PDF</h2>
+  <p class="lead">Te la enviamos completa para rezarla cuando quieras, y después, oraciones y novedades de Paz en Su Presencia.</p></div>
+ {formulario("form-novena")}
 </div></section>'''
 
 pagina("index.html", "Paz en Su Presencia · Música cristiana, oración y recursos católicos",
-       "Recibe gratis la Novena a la Virgen de Guadalupe, la oración de cada día, música cristiana original y recursos católicos imprimibles para Adviento y Navidad.",
+       "Novena de Aguinaldos 2026 para rezar en familia, el villancico flamenco «La Virgen va de camino», la oración de cada día, música cristiana original y recursos católicos imprimibles para Navidad.",
        INICIO, extra=ORG_LD)
 
 # ---------------- TIENDA ----------------
-grupos = [("Navidad y Adviento", ["cancion", "novena", "cancionero", "adviento", "posadas", "reyes"]),
-          ("Para rezar todo el año", ["rosario", "calendario"]),
-          ("Para colorear en familia", ["packcol", "navidad", "arca", "mandalas"])]
+grupos = [("Novedades de Navidad", ORDEN_TIENDA[:6]),
+          ("Navidad en familia", ORDEN_TIENDA[6:13]),
+          ("Más recursos", ORDEN_TIENDA[13:])]
 AMAZON = f'''<div class="pack" style="margin-top:56px;background:linear-gradient(135deg,#1B2D57,#13234A);border-color:#ffffff26">
  <div style="font-size:4rem;text-align:center">📦</div>
  <div><span class="ahorro" style="background:#232F3E">También impreso</span>
@@ -377,13 +412,16 @@ AMAZON = f'''<div class="pack" style="margin-top:56px;background:linear-gradient
   <p style="color:#C9D2E8">El libro para colorear, impreso y enviado a casa por Amazon. Ideal para regalar estas Navidades.</p>
   <div class="botones"><a class="btn b-oro" href="https://www.amazon.com/dp/B0HT1FD2N1" {EXT}>Amazon EE. UU.</a><a class="btn b-linea" href="https://www.amazon.es/dp/B0HT1FD2N1" {EXT}>Amazon España</a><a class="btn b-linea" href="https://www.amazon.co.uk/dp/B0HT1FD2N1" {EXT}>Amazon UK</a></div>
  </div>
+</div>
+<div class="otras-tiendas">
+ <div class="otra"><span class="ico">📚</span><div><h3>Nuestros libros en Amazon</h3><p>Todos nuestros libros impresos, en nuestra página de autor.</p><a class="btn b-oro" href="{AMAZON_AUTOR}" {EXT}>Ver los libros en Amazon</a></div></div>
+ <div class="otra"><span class="ico">🧡</span><div><h3>También en Etsy</h3><p>Nuestros imprimibles, también en nuestra tienda de Etsy.</p><a class="btn b-linea" href="{ETSY}" {EXT}>Ir a la tienda de Etsy</a></div></div>
 </div>'''
 
 TIENDA_HTML = f'''<section class="sec noche tech"><div class="w">
  <span class="eyebrow">Tienda</span>
  <h1 style="font-size:clamp(2.4rem,5.5vw,3.8rem)">Recursos católicos para rezar en familia</h1>
- <p class="lead">PDF ilustrados para descargar al momento e imprimir en casa las veces que quieras. Precios en dólares estadounidenses (US$).</p>
- {PACK}
+ <p class="lead">PDF ilustrados, música y láminas para descargar al momento. Precios en dólares estadounidenses (US$).</p>
  {"".join(f'<div class="grupo"><h3>{g}</h3><div class="prods">{"".join(tarjeta(k) for k in ks)}</div></div>' for g, ks in grupos)}
  {AMAZON}
  {CONFIANZA}
@@ -391,7 +429,7 @@ TIENDA_HTML = f'''<section class="sec noche tech"><div class="w">
 </div></section>
 {CIRCULO}'''
 pagina("tienda.html", "Tienda · Recursos católicos imprimibles · Paz en Su Presencia",
-       "Cancionero de villancicos, Adviento en familia, Posadas, Kit de Reyes, calendario litúrgico 2027, guía del Rosario y libros para colorear cristianos en PDF.", TIENDA_HTML)
+       "Novena de Aguinaldos 2026, villancicos flamencos en MP3, tonos de Navidad, láminas de la Virgen de Guadalupe y del Nacimiento, Posadas, Kit de Reyes, calendario litúrgico 2027 y libros para colorear.", TIENDA_HTML)
 
 # ---------------- REZAR HOY ----------------
 REZAR = f'''<section class="sec cielo"><div class="w">{bloque_oracion()}</div></section>
@@ -413,7 +451,9 @@ pagina("404.html", "Página no encontrada · Paz en Su Presencia", "Página no e
 
 paginas = ["", "tienda.html", "rezar-hoy.html", "sobre-nosotros.html", "aviso-legal.html", "privacidad.html", "cookies.html", "uso-de-ia.html"]
 open("sitemap.xml", "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-    "".join(f"  <url><loc>{DOM}/{p}</loc><lastmod>2026-11-27</lastmod></url>\n" for p in paginas) + "</urlset>\n")
+    "".join(f"  <url><loc>{DOM}/{p}</loc><lastmod>2026-12-11</lastmod></url>\n" for p in paginas) + "</urlset>\n")
 open("robots.txt", "w").write(f"User-agent: *\nAllow: /\nDisallow: /regalo-familia-g7k2/\n\nSitemap: {DOM}/sitemap.xml\n")
-open("_redirects", "w").write("/novena  /#novena  302\n/colabora  /#circulo  302\n/circulo-de-paz  /#circulo  302\n/musica  /#musica  302\n/tienda  /tienda.html  301\n/cancion  " + CANCION_URL + "  301\n")
+open("_redirects", "w").write("/novena  /#novena  302\n/colabora  /#circulo  302\n/circulo-de-paz  /#circulo  302\n/musica  /#musica  302\n/tienda  /tienda.html  301\n/cancion  " + CANCION_URL + "  301\n"
+    "/aguinaldos  " + AGUI_URL + "  301\n/villancico  " + VILLA_URL + "  301\n/album  " + ALBUM_URL + "  301\n/tonos  " + TONOS_URL + "  301\n"
+    "/laminas  https://payhip.com/b/tCrS3  301\n/nacimiento  https://payhip.com/b/Mnsta  301\n/amazon  " + AMAZON_AUTOR + "  301\n/etsy  " + ETSY + "  301\n")
 print("OK")

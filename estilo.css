@@ -275,3 +275,26 @@ p{margin:0 0 1em}
 /* 7 redes */
 @media (min-width:860px){.redes{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media (min-width:1100px){.redes{grid-template-columns:repeat(7,minmax(0,1fr))}}
+/* v8 · aguinaldos, villancico, descargas, otras tiendas */
+.pack.destacado{color:#F5EEDC;margin-top:0}
+.pack.destacado h1,.pack.destacado h2{color:#fff;font-size:clamp(1.55rem,3.4vw,2.3rem);margin-bottom:10px}
+.pack.destacado p{color:#F5EEDC}
+.pack.destacado .sub-dest{font-size:1.15rem;font-weight:600;color:var(--oro2);margin-bottom:12px}
+.pack.destacado .botones{margin-top:16px}
+.pack.destacado .botones .btn{white-space:normal;text-align:center}
+.pack.destacado .nota-peq{font-size:.86rem;opacity:.8;margin-top:12px}
+audio.muestra{display:block;width:100%;max-width:460px;margin:4px 0 6px}
+.descargas{margin:0 0 30px;padding:20px 22px;border-radius:20px;background:#ffffff0a;border:1px solid #E9B54A44}
+.descargas .btn{white-space:normal;text-align:center}
+.otras-tiendas{display:grid;gap:18px;margin-top:22px}
+@media (min-width:760px){.otras-tiendas{grid-template-columns:1fr 1fr}}
+.otra{display:flex;gap:16px;align-items:flex-start;padding:24px;border-radius:24px;background:#ffffff0a;border:1px solid #ffffff26;color:#F5EEDC}
+.otra .ico{font-size:2.4rem;line-height:1}
+.otra h3{color:#fff;font-size:1.3rem}.otra p{color:#C9D2E8;margin-bottom:14px}
+.r-x svg{color:#fff}.r-bs svg{color:#1185FE}
+@media (max-width:859px){.redes{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:860px) and (max-width:1099px){.redes{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:1100px){.redes{grid-template-columns:repeat(9,minmax(0,1fr))}}
+@media (max-width:639px){.pack.destacado{padding:20px}.pack.destacado .botones .btn{flex:1 1 100%}.descargas .btn{flex:1 1 100%}.otra{flex-direction:column}}
+@media (max-width:639px){.prod .precio{top:auto;bottom:8px;right:8px}}
+.prod h3{hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}

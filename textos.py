@@ -60,14 +60,14 @@ PRIV = f'''<section class="pagina cielo"><div class="w estrecho">
   <li><strong>Compras y aportaciones:</strong> las gestionan Payhip y Stripe como responsables de su propio tratamiento; nosotros recibimos tu nombre, tu correo y los datos del pedido para entregar el producto y atenderte.</li>
  </ul>
  <h2>Base legal</h2>
- <p>Tu consentimiento, que das al marcar la casilla del formulario y confirmar tu correo (doble confirmación). Puedes retirarlo en cualquier momento con el enlace «darse de baja» que llevan todos los correos. Para las compras, la ejecución del contrato.</p>
+ <p>Tu consentimiento, que das al marcar la casilla del formulario. Puedes retirarlo en cualquier momento con el enlace «darse de baja» que llevan todos los correos. Para las compras, la ejecución del contrato.</p>
  <h2>Cuánto tiempo los guardamos</h2>
  <p>Hasta que te des de baja o nos pidas que los borremos. Los datos de compras, el tiempo que exijan las obligaciones legales y fiscales.</p>
  <h2>Con quién se comparten</h2>
  <p>Con los proveedores que nos ayudan a prestar el servicio, con contratos que garantizan la protección de tus datos: MailerLite (envío de correos, UAB MailerLite, Lituania, UE), Payhip (venta de productos digitales), Stripe (pagos), Netlify (alojamiento web) y Cloudflare Web Analytics (estadísticas de visitas sin cookies ni datos personales, Cloudflare Inc.). Algunos pueden tratar datos fuera del Espacio Económico Europeo con las garantías previstas en el RGPD (cláusulas contractuales tipo o marco de privacidad UE-EE. UU.). No vendemos ni cedemos tus datos a nadie.</p>
  <h2>Tus derechos</h2>
  <p>Puedes pedir el acceso, la rectificación, la supresión, la oposición, la limitación o la portabilidad de tus datos escribiendo a <a href="mailto:hola@pazensupresencia.com">hola@pazensupresencia.com</a>. Si crees que no hemos atendido bien tu petición, puedes reclamar ante la Agencia Española de Protección de Datos (aepd.es).</p>
- <p class="pequeno">Última actualización: noviembre de 2026.</p>
+ <p class="pequeno">Última actualización: diciembre de 2026.</p>
 </div></section>'''
 
 COOK = '''<section class="pagina cielo"><div class="w estrecho">
