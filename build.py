@@ -36,6 +36,7 @@ def red_svg(k):
 # clave: (etiqueta, título, texto, precio, url, imagen, grupo)
 P = {
  "aguinaldos": ("Nuevo", "Novena de Aguinaldos 2026", "Para rezar en familia del 16 al 24 de diciembre: oraciones, gozos y villancicos. PDF imprimible.", "3,99", AGUI_URL, "/img/aguinaldos.webp", "Navidad"),
+ "nochebuena": ("Nuevo", "Kit «Nochebuena en Familia 2026»", "Oraciones, el Evangelio y la bendición de la mesa para vivir la Nochebuena en casa. PDF imprimible.", "3,99", "/nochebuena", "/img/nochebuena.webp", "Navidad"),
  "villancico": ("Nuevo", "«La Virgen va de camino» · pack de descarga", "El villancico flamenco que se ha hecho viral: MP3, karaoke, letra para imprimir y fondo para el móvil.", "2,99", VILLA_URL, "/img/villancico-virgen-camino.webp", "Música"),
  "album": ("Nuevo", "Villancicos Flamencos 2026 · álbum MP3 + cancionero", "12 villancicos flamencos en MP3 y el cancionero con las letras. US$ 4,99 hasta el 12 de diciembre; después, 7,99.", "4,99", ALBUM_URL, CDN+"o_1k9begvdj6hqt2s1el19s51tpm1j.jpg", "Música"),
  "tonos": ("Nuevo", "Tonos de Navidad flamencos", "12 tonos de villancico para tu móvil, Android y iPhone.", "2,99", TONOS_URL, "/img/tonos-navidad.webp", "Música"),
@@ -194,7 +195,7 @@ def pagina(nombre, titulo, descripcion, cuerpo, ruta=None, extra=""):
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/outfit-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/outfit-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/estilo.css?v=8">
+<link rel="stylesheet" href="/estilo.css?v=9">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_ES">
 <meta property="og:site_name" content="Paz en Su Presencia">
@@ -329,7 +330,7 @@ AGUI_SEC = f'''<section class="sec cielo" id="aguinaldos"><div class="w">
    <h1 class="h2">🌟 Novena de Aguinaldos 2026</h1>
    <p class="sub-dest">Para rezar en familia del 16 al 24 de diciembre</p>
    <p>Las oraciones de cada día, los gozos y los villancicos para cantar juntos alrededor del pesebre. PDF ilustrado para descargar al momento e imprimir en casa.</p>
-   <div class="botones"><a class="btn b-oro" href="{AGUI_URL}" {EXT}>Descargar la novena (3,99 $)</a></div>
+   <div class="botones"><a class="btn b-oro" href="{AGUI_URL}" {EXT}>Descargar la novena (3,99 $)</a><a class="btn b-linea b-discreto" href="/dia1">Descarga gratis el Día 1</a></div>
   </div>
  </div>
 </div></section>'''
@@ -350,7 +351,7 @@ VILLA_SEC = f'''<section class="sec noche" id="villancico"><div class="w">
 
 ORG_LD = '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@type": "Organization", "name": "Paz en Su Presencia", "url": DOM, "logo": DOM + "/img/logo.png", "email": "hola@pazensupresencia.com", "sameAs": [REDES["ig"][0], REDES["fb"][0], REDES["tt"][0], REDES["th"][0], REDES["pi"][0], REDES["x"][0], REDES["bs"][0], YT, SPOTIFY]}, ensure_ascii=False) + "</script>"
 
-ORDEN_TIENDA = ["aguinaldos", "villancico", "album", "tonos", "lamguad", "lamnac", "packnav", "posadas", "reyes", "cancionero", "calendario", "packcol", "cancion", "adviento", "rosario", "navidad", "arca", "mandalas"]
+ORDEN_TIENDA = ["aguinaldos", "nochebuena", "villancico", "album", "tonos", "lamguad", "lamnac", "packnav", "posadas", "reyes", "cancionero", "calendario", "packcol", "cancion", "adviento", "rosario", "navidad", "arca", "mandalas"]
 
 # ---------------- PORTADA ----------------
 INICIO = f'''<section class="hero">
@@ -402,9 +403,9 @@ pagina("index.html", "Paz en Su Presencia · Música cristiana, oración y recur
        INICIO, extra=ORG_LD)
 
 # ---------------- TIENDA ----------------
-grupos = [("Novedades de Navidad", ORDEN_TIENDA[:6]),
-          ("Navidad en familia", ORDEN_TIENDA[6:13]),
-          ("Más recursos", ORDEN_TIENDA[13:])]
+grupos = [("Novedades de Navidad", ORDEN_TIENDA[:7]),
+          ("Navidad en familia", ORDEN_TIENDA[7:14]),
+          ("Más recursos", ORDEN_TIENDA[14:])]
 AMAZON = f'''<div class="pack" style="margin-top:56px;background:linear-gradient(135deg,#1B2D57,#13234A);border-color:#ffffff26">
  <div style="font-size:4rem;text-align:center">📦</div>
  <div><span class="ahorro" style="background:#232F3E">También impreso</span>
@@ -455,5 +456,6 @@ open("sitemap.xml", "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset 
 open("robots.txt", "w").write(f"User-agent: *\nAllow: /\nDisallow: /regalo-familia-g7k2/\n\nSitemap: {DOM}/sitemap.xml\n")
 open("_redirects", "w").write("/novena  /#novena  302\n/colabora  /#circulo  302\n/circulo-de-paz  /#circulo  302\n/musica  /#musica  302\n/tienda  /tienda.html  301\n/cancion  " + CANCION_URL + "  301\n"
     "/aguinaldos  " + AGUI_URL + "  301\n/villancico  " + VILLA_URL + "  301\n/album  " + ALBUM_URL + "  301\n/tonos  " + TONOS_URL + "  301\n"
-    "/laminas  https://payhip.com/b/tCrS3  301\n/nacimiento  https://payhip.com/b/Mnsta  301\n/amazon  " + AMAZON_AUTOR + "  301\n/etsy  " + ETSY + "  301\n")
+    "/laminas  https://payhip.com/b/tCrS3  301\n/nacimiento  https://payhip.com/b/Mnsta  301\n/amazon  " + AMAZON_AUTOR + "  301\n/etsy  " + ETSY + "  301\n"
+    "/nochebuena  https://payhip.com/b/2HrKD  301\n/dia1  https://payhip.com/b/THzFV  301\n")
 print("OK")
