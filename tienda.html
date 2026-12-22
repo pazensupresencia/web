@@ -11,7 +11,7 @@
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <link rel="preload" href="./fonts/outfit-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="./fonts/outfit-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="./estilo.css?v=10">
+<link rel="stylesheet" href="./estilo.css?v=11">
 <script>/* Aguinaldos: se oculta solo desde el 25-12-2026 */if(new Date()<new Date(2026,11,25))document.documentElement.classList.add('con-aguinaldos')</script>
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_ES">
@@ -158,17 +158,18 @@
    if(!ck.checked){ck.focus();ck.parentNode.style.color='#9B2C45';return;}
    var d=new FormData(f);d.delete('web');d.append('ml-submit','1');d.append('anticsrf','true');
    btn.disabled=true;btn.textContent='Enviando…';
-   function ok(){f.parentNode.classList.add('enviado');}
+   var url=f.dataset.url||'https://assets.mailerlite.com/jsonp/2819117/forms/205228704711837491/subscribe';
+   function ok(){if(f.dataset.gracias){location.href=f.dataset.gracias;return;}f.parentNode.classList.add('enviado');}
    function fallo(j){
     var campos=j&&j.errors&&j.errors.fields,crudo=JSON.stringify((j&&(j.errors||j))||null);
     var malCorreo=!!(campos&&campos.email)||/email|correo/i.test(crudo||'');
     verError(malCorreo?'Ese correo no parece válido':'No hemos podido apuntarte. Prueba otra vez en un minuto.',j);
     if(malCorreo)em.focus();
    }
-   fetch('https://assets.mailerlite.com/jsonp/2819117/forms/205228704711837491/subscribe',{method:'POST',body:d})
+   fetch(url,{method:'POST',body:d})
    .then(function(r){return r.json();})
    .then(function(j){if(j&&j.success){ok();}else{fallo(j);}})
-   .catch(function(e2){console.warn('MailerLite (respuesta no legible):',e2);fetch('https://assets.mailerlite.com/jsonp/2819117/forms/205228704711837491/subscribe',{method:'POST',body:d,mode:'no-cors'}).then(ok).catch(function(e3){verError('No hemos podido apuntarte. Prueba otra vez en un minuto.',e3);});});
+   .catch(function(e2){console.warn('MailerLite (respuesta no legible):',e2);fetch(url,{method:'POST',body:d,mode:'no-cors'}).then(ok).catch(function(e3){verError('No hemos podido apuntarte. Prueba otra vez en un minuto.',e3);});});
   });
  });
  var tocado=false;

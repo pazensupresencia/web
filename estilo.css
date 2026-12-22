@@ -344,3 +344,30 @@ html:not(.con-aguinaldos) .solo-aguinaldos,.con-aguinaldos .tras-aguinaldos{disp
 .nb{white-space:nowrap}
 @media (min-width:860px){.gf .cristal input[type=text],.gf .cristal input[type=email]{min-height:50px;margin-bottom:10px}.gf .cristal{padding:18px 24px 22px}.gf-linea{margin-bottom:14px}}
 @media (max-width:859px){.gf-p{display:none}.gf .nb{display:block}body:has(.gf) .aviso{display:none!important}.gf-w{grid-template-columns:96px minmax(0,1fr);padding-top:12px}.gf-linea{margin:10px 0}}
+
+/* v11 · /mandalas */
+body:has(.mand) .aviso,body:has(.mand) .barra-movil{display:none!important}
+.gm-w{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,480px);column-gap:56px;align-items:start;padding-top:44px;padding-bottom:56px}
+.gm-w h1{grid-column:1;color:var(--oro2)}
+.gm-w .gf-linea{grid-column:1}
+.gm-img{grid-column:1;width:100%;max-width:620px}
+.gm-w .gf-form{grid-column:2;grid-row:1/span 3;align-self:center}
+.gracias .gm-w{grid-template-columns:minmax(0,680px);justify-content:center;text-align:center}
+.gracias .gf-linea{margin-left:auto;margin-right:auto}.gracias .gm-img{margin:0 auto 16px}
+.gm-desc{display:grid;gap:14px;max-width:460px;width:100%;margin:0 auto 24px}
+.libro-m.sec{padding:56px 0}
+.lm{display:grid;grid-template-columns:200px minmax(0,1fr);gap:32px;align-items:center}
+.lm img{border-radius:8px;box-shadow:0 18px 40px -18px #1B2D57aa}
+.lm h2{font-size:1.9rem}.lm p{font-size:1.2rem}
+.lm .btn{white-space:normal;text-align:center;padding:10px 24px;line-height:1.25;font-size:1.125rem;display:block;align-content:center}
+.aviso-m{margin:34px 0 0;text-align:center;font-size:1rem;color:var(--sec)}
+@media (max-width:859px){
+ .gm-w{grid-template-columns:minmax(0,1fr);padding-top:14px;padding-bottom:28px}
+ .gm-w>*{grid-column:1!important;grid-row:auto!important}
+ .gm-w h1{font-size:1.72rem;margin:0}
+ .gm-w .gf-linea{margin:8px 0}
+ .mand:not(.gracias) .gm-img{max-width:250px;margin:0 auto 8px}
+ .lm{grid-template-columns:1fr;text-align:center;gap:20px}.lm img{width:170px;margin:0 auto}
+ .lm .botones{flex-direction:column}
+ main .aviso-m{font-size:1rem}
+}
