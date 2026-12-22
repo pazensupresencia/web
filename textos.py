@@ -55,7 +55,7 @@ PRIV = f'''<section class="pagina cielo"><div class="w estrecho">
  {TITULAR}
  <h2>Qué datos tratamos y para qué</h2>
  <ul>
-  <li><strong>Formulario de la novena y boletín:</strong> tu nombre (opcional) y tu correo, para enviarte la novena y, después, otros correos de oración, novedades y recursos de Paz en Su Presencia.</li>
+  <li><strong>Formulario del regalo y boletín:</strong> tu nombre (opcional) y tu correo, para enviarte el regalo y, después, otros correos de oración, novedades y recursos de Paz en Su Presencia.</li>
   <li><strong>Correos que nos escribes:</strong> los datos que nos envíes, solo para responderte.</li>
   <li><strong>Compras y aportaciones:</strong> las gestionan Payhip y Stripe como responsables de su propio tratamiento; nosotros recibimos tu nombre, tu correo y los datos del pedido para entregar el producto y atenderte.</li>
  </ul>
